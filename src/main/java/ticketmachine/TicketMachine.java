@@ -100,6 +100,4 @@ public class TicketMachine {
 		balance = balance - price;
 		return true;
 	}
-
-
 }

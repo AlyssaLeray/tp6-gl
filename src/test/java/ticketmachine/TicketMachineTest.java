@@ -35,7 +35,7 @@ class TicketMachineTest {
 
 	@Test
 	// S3 : on n'imprime pas le ticket si le montant inséré est insuffisant
-	void ticketIsNotPrintedt() {
+	void ticketIsNotPrinted() {
 		machine.insertMoney(PRICE - 1);
 		assertFalse(machine.printTicket(), "Le ticket ne doit pas être imprimé");
 		// Un refus ne doit modifier ni la balance ni le total
@@ -62,14 +62,14 @@ class TicketMachineTest {
 	// S6 : le montant collecté est mis à jour quand on imprime un ticket
 	void montantMisAJour(){
 		machine.insertMoney(PRICE+20);
-		assertEquals(0,machine.getTotal(),"le total ne doit pas changé avant l'impression");
+		assertEquals(0,machine.getTotal(),"le total ne doit pas changer avant l'impression");
 		machine.printTicket();
 		assertEquals(PRICE,machine.getTotal(),"le total n'a pas correctement été mis à jour");
 	}
 
 	@Test
 	// S7 : refund() rend correctement la monnaie
-	void rendcorrectement(){
+	void refundRendLaBonneMonnaie(){
 		machine.insertMoney(PRICE+20);
 		machine.printTicket();
 		assertEquals(20,machine.refund(),"la monnaie rendue est incorrecte");
@@ -77,10 +77,10 @@ class TicketMachineTest {
 
 	@Test
 	// S8 : refund() remet la balance à zéro
-	void remetlabalanceazero(){
+	void refundRemetLaBalanceAZero(){
 		machine.insertMoney(30);
 		machine.refund();
-		assertEquals(0,machine.getBalance(),"la machine doit être remise à zéro");
+		assertEquals(0,machine.getBalance(),"la balance doit être remise à zéro");
 	}
 
 	@Test
@@ -93,7 +93,7 @@ class TicketMachineTest {
 
 	@Test
 	// S10 : on ne peut pas créer de machine qui délivre des tickets dont le prix est négatif
-	void creermachine(){
+	void pasDePrixNegatifOuNul(){
 		assertThrows(IllegalArgumentException.class, () -> new TicketMachine(-10),"pas de prix négatif");
 		assertThrows(IllegalArgumentException.class, () -> new TicketMachine(0),"pas de prix nul");
 	}
