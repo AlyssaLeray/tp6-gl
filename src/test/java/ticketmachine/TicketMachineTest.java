@@ -33,4 +33,12 @@ class TicketMachineTest {
 		assertEquals(10 + 20, machine.getBalance(), "La balance n'est pas correctement mise à jour");
 	}
 
+	// S3 : on n'imprime pas le ticket si le montant inséré est insuffisant
+	void ticketIsNotPrintedt() {
+		machine.insertMoney(PRICE - 1);
+		assertFalse(machine.printTicket(), "Le ticket ne doit pas être imprimé");
+		// Un refus ne doit modifier ni la balance ni le total
+		assertEquals(PRICE - 1, machine.getBalance(), "La balance ne doit pas changer");
+		assertEquals(0, machine.getTotal(), "Le total ne doit pas changer");
+	}
 }
